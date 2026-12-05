@@ -29,16 +29,14 @@
     document.getElementById("links").hidden = false;
     // Close the tab 2 seconds after handing the link to Discord. Not on the first visit in this browser,
     // so there's time to answer Chrome's "Open Discord?" question (tick "Always allow").
-    const mark = (w) => { document.title = document.title + " " + w; };
     let first = true;
     try { first = !localStorage.getItem("seen"); localStorage.setItem("seen", "1"); } catch (e) {}
     location.replace(app);
-    mark(first ? "(first)" : "(closing)");
     if (first) {
       document.getElementById("msg").textContent =
         "First time here: if your browser asks to open Discord, tick “Always allow”. From now on this tab closes by itself.";
     } else {
-      setTimeout(() => { window.close(); mark("close-blocked");
+      setTimeout(() => { window.close();
         document.getElementById("msg").textContent = "Discord should be open. You can close this tab."; }, 2000);
     }
   } else {
