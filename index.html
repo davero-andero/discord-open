@@ -29,9 +29,11 @@
     document.getElementById("links").hidden = false;
     // Close the tab once Discord has taken over (the browser loses focus), never while the browser's
     // "Open Discord?" question is still showing. Browsers only allow this for tabs opened from a link.
-    const close = () => setTimeout(() => window.close(), 300);
-    window.addEventListener("blur", close);
-    document.addEventListener("visibilitychange", () => { if (document.hidden) close(); });
+    const mark = (w) => { document.title = document.title + " " + w; };
+    const close = (why) => { mark(why); setTimeout(() => { window.close(); mark("close-blocked"); }, 300); };
+    window.addEventListener("blur", () => close("blur"));
+    document.addEventListener("visibilitychange", () => { if (document.hidden) close("hidden"); });
+    mark("h" + history.length + (window.opener ? "o" : ""));
     location.replace(app);
     setTimeout(() => { document.getElementById("msg").textContent = "Discord should be open. You can close this tab."; }, 1500);
   } else {
